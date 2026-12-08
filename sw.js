@@ -1,6 +1,6 @@
 // فائلیں بدلنے پر ورژن بڑھائیں
-const CACHE="paxtoon-static-v2";
-const FILES=["./","manifest.webmanifest","logo.png","icons/icon-192.png","icons/icon-512.png"];
+const CACHE="paxtoon-static-v3";
+const FILES=["./","manifest.webmanifest","logo.png","cover.jpg","icon-192.png","icon-512.png"];
 const URLS=FILES.map(f=>new URL(f,self.registration.scope).href);
 const good=(r,url)=>r.ok&&!r.redirected&&(url===URLS[0]||!(r.headers.get("content-type")||"").includes("text/html"));
 self.addEventListener("install",e=>e.waitUntil((async()=>{

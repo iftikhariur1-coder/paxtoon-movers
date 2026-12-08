@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111"><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>⁦PAخTOON MOVERS⁩ — آن لائن بکنگ</title>
 <style>
 :root{--red:#c62828;--ink:#111;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#f3f4f6}
@@ -26,12 +26,13 @@ footer{text-align:center;color:#666;font-size:12px;padding:20px}
 #offlineBar{position:sticky;top:0;z-index:5;background:#b00020;color:#fff;text-align:center;padding:10px}[hidden]{display:none!important}
 #receiptModal{position:fixed;inset:0;z-index:20;background:#000c;overflow:auto;padding:12px}#receiptModal .box{max-width:600px;margin:auto;background:#fff;border-radius:14px;padding:12px}#receiptModal img{width:100%;display:block}
 @media print{@page{size:A4;margin:0}body:has(#receiptModal)>:not(#receiptModal){display:none!important}#receiptModal{position:static;padding:0;background:#fff;overflow:visible}#receiptModal .box{max-width:none;padding:0}#receiptModal button,#receiptModal p{display:none}}
+header #cover{display:block;width:100%;max-width:850px;height:auto;max-height:none;margin:-16px auto 12px}
 </style></head>
 <body>
 <div id="offlineBar" role="status" hidden>آپ آف لائن ہیں۔ بکنگ کے لیے انٹرنیٹ ضروری ہے۔</div>
-<header><img src="logo.png" alt="⁦PAخTOON MOVERS⁩ logo"><p>روزانہ کراچی سے رات 8 بجے روانگی • انٹر سٹی بس بکنگ</p></header>
+<header><img id="cover" src="cover.jpg" width="1280" height="720" alt="سڑک پر چلتی بس"><img src="logo.png" alt="⁦PAخTOON MOVERS⁩ logo"><p>روزانہ کراچی سے رات 8 بجے روانگی • انٹر سٹی بس بکنگ</p></header>
 <main>
-<button class="primary" id="installBtn" hidden>ایپ انسٹال کریں</button>
+<button class="primary" id="installBtn">ایپ انسٹال کریں</button>
 <section class="panel"><h2>بس ٹکٹ بکنگ</h2>
 <div class="row"><div><label for="from">کہاں سے؟</label><select id="from"></select></div><div><label for="to">کہاں تک؟</label><select id="to"></select></div></div>
 <label for="date">سفر کی تاریخ — اگلے 30 دن</label><input id="date" type="date">
@@ -261,7 +262,15 @@ const netState=()=>$("offlineBar").hidden=navigator.onLine;netState();
 addEventListener("offline",netState);addEventListener("online",()=>{netState();$("message").textContent="";refresh();checkAdmin()});
 let installEvent;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installBtn").hidden=false});
-$("installBtn").onclick=async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;$("installBtn").hidden=true};
+if(matchMedia("(display-mode: standalone)").matches)$("installBtn").hidden=true;
+$("installBtn").onclick=async()=>{
+ if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;return}
+ const missing=[];
+ for(const f of ["manifest.webmanifest","sw.js","icon-192.png","icon-512.png"]){
+  try{const r=await fetch(f,{cache:"no-store"});if(!r.ok||(r.headers.get("content-type")||"").includes("text/html"))missing.push(f)}catch(e){missing.push(f)}
+ }
+ alert(missing.length?"یہ فائلیں سرور پر نہیں ملیں:\n"+missing.join("\n"):"تمام فائلیں موجود ہیں۔ سائٹ Chrome میں کھولیں، اوپر ⋮ دبائیں، پھر Add to Home screen یا Install app چنیں۔ اگر ایپ پہلے سے انسٹال ہے تو ہوم اسکرین دیکھیں۔");
+};
 addEventListener("appinstalled",()=>$("installBtn").hidden=true);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(console.warn);
 </script></body></html>
