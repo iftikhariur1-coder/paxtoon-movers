@@ -2,49 +2,39 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111"><link rel="manifest" href="manifest.webmanifest">
-<title>PAخTOON MOVERS — بکنگ</title>
+<meta name="theme-color" content="#111"><link rel="manifest" href="manifest.webmanifest">
+<title>PAخTOON MOVERS — آن لائن بکنگ</title>
 <style>
-:root{--red:#d40000;--ink:#111;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#f3f4f6}
+:root{--red:#c62828;--ink:#111;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#f3f4f6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Nastaliq Urdu",Arial,sans-serif;color:#171717}
 header{background:#050505;color:white;padding:16px;text-align:center}header img{max-width:min(94%,520px);max-height:115px;object-fit:contain}header p{margin:8px 0 0;color:#ddd;font-size:13px}
 main{max-width:850px;margin:18px auto;padding:0 12px}.panel{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #0000000b}
-h2{font-size:19px;margin:0 0 12px}label{display:block;font-weight:650;margin:10px 0 5px}
-select,input,button{font:inherit}select,input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;background:white}
+h2{font-size:19px;margin:0 0 12px}label{display:block;font-weight:650;margin:10px 0 5px}select,input,button{font:inherit}
+select,input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;background:white}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#666;font-size:13px}.fare{font-size:24px;color:var(--green);font-weight:800}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px}
-.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.seat{border:0;border-radius:10px;padding:10px 3px;color:#fff;background:var(--green);cursor:pointer}.seat.chosen{background:var(--blue)}.seat.busy{background:#c62828;cursor:not-allowed}.seat small{display:block;font-size:11px}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.seat{border:0;border-radius:10px;padding:10px 3px;color:#fff;background:var(--green);cursor:pointer}.seat.chosen{background:var(--blue)}.seat.busy{background:#c62828;cursor:not-allowed}.seat.pending{background:#d88900;cursor:not-allowed}.seat small{display:block;font-size:11px}
 button.primary{background:#111;color:#fff;border:0;border-radius:11px;padding:13px 16px;width:100%;cursor:pointer;font-weight:700;margin-top:12px}
 button.whatsapp{background:#168447}button:disabled{opacity:.45;cursor:not-allowed}
-.summary{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}.admin-row{border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0}
-.status{font-size:12px;font-weight:700}.pending{color:#b77900}.approved{color:#168447}.rejected{color:#b00020}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:0;padding:8px 10px;border-radius:8px;cursor:pointer}.approve{background:#dff4e6}.reject{background:#ffe3e3}
+.summary{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}.admin-row{border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0;line-height:1.8}
+.status{font-size:12px;font-weight:700}.pending{color:#b77900}.approved{color:#168447}.rejected,.cancelled{color:#b00020}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:0;padding:8px 10px;border-radius:8px;cursor:pointer}.approve{background:#dff4e6}.reject,.cancel{background:#ffe3e3}
 .note{background:#fff7df;padding:10px;border-radius:10px;font-size:13px;line-height:1.7}
 footer{text-align:center;color:#666;font-size:12px;padding:20px}
-@media(min-width:600px){.seats{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.seats{gap:5px}.seat{padding:8px 2px}}
 </style></head>
 <body>
 <header><img src="logo.png" alt="PAخTOON MOVERS logo"><p>روزانہ کراچی سے رات 8 بجے روانگی • انٹر سٹی بس بکنگ</p></header>
 <main>
-<section class="panel">
-<h2>بس ٹکٹ بکنگ</h2>
-<div class="row">
-<div><label for="from">کہاں سے؟</label><select id="from"></select></div>
-<div><label for="to">کہاں تک؟</label><select id="to"></select></div>
-</div>
+<section class="panel"><h2>بس ٹکٹ بکنگ</h2>
+<div class="row"><div><label for="from">کہاں سے؟</label><select id="from"></select></div><div><label for="to">کہاں تک؟</label><select id="to"></select></div></div>
 <label for="date">سفر کی تاریخ — اگلے 30 دن</label><input id="date" type="date">
 <div class="summary"><span>فی سیٹ کرایہ</span><strong class="fare" id="unitFare">—</strong></div>
-<p class="muted">نوٹ: روٹ کے مطابق مقررہ کرایہ خودکار لگے گا۔</p>
-</section>
-<section class="panel">
-<h2>اپنی سیٹ منتخب کریں</h2>
-<div class="legend"><span><i class="dot" style="background:#168447"></i>دستیاب</span><span><i class="dot" style="background:#1769d2"></i>آپ کی منتخب کردہ</span><span><i class="dot" style="background:#c62828"></i>منظور شدہ / محفوظ</span></div>
-<div class="muted" style="margin-top:10px">سامنے / ڈرائیور کی طرف</div>
-<div class="seats" id="seatGrid"></div>
-<p class="muted">40 سیٹیں، 2+2 ترتیب۔ درمیانی خانہ راہداری ہے۔</p>
-</section>
-<section class="panel">
-<h2>بکنگ کا خلاصہ</h2>
+<p class="muted">کراچی سے روزانہ روانگی رات 8 بجے۔</p></section>
+<section class="panel"><h2>اپنی سیٹ منتخب کریں</h2>
+<div class="legend"><span><i class="dot" style="background:#168447"></i>دستیاب</span><span><i class="dot" style="background:#1769d2"></i>آپ کی منتخب کردہ</span><span><i class="dot" style="background:#d88900"></i>عارضی درخواست</span><span><i class="dot" style="background:#c62828"></i>منظور شدہ</span></div>
+<div class="muted" style="margin-top:10px">سامنے / ڈرائیور کی طرف</div><div class="seats" id="seatGrid"></div><p class="muted">40 سیٹیں، 2+2 ترتیب۔ درمیان میں راہداری ہے۔</p></section>
+<section class="panel"><h2>بکنگ کا خلاصہ</h2>
 <div class="summary"><span>منتخب سیٹیں</span><strong id="selectedSeats">—</strong></div>
 <div class="summary"><span>کل کرایہ</span><strong id="total">0 روپے</strong></div>
 <div class="summary"><span>ایڈوانس (1,000 فی سیٹ)</span><strong id="advance">0 روپے</strong></div>
@@ -52,84 +42,82 @@ footer{text-align:center;color:#666;font-size:12px;padding:20px}
 <label for="passenger">مسافر کا نام</label><input id="passenger" placeholder="اپنا پورا نام">
 <label for="phone">موبائل نمبر</label><input id="phone" inputmode="tel" placeholder="03XXXXXXXXX">
 <button class="primary whatsapp" id="send">WhatsApp پر بکنگ درخواست بھیجیں</button>
-<p class="muted">WhatsApp نمبر: 0346 2299408۔ اس ڈیمو میں درخواست اسی ڈیوائس کے براؤزر میں محفوظ ہوگی؛ حقیقی سرور پر بکنگ کے لیے بیک اینڈ درکار ہے۔</p>
-</section>
-<section class="panel">
-<h2>ایڈمن — ڈیمو بکنگ مینجمنٹ</h2>
-<p class="note">یہ صرف مقامی پروٹوٹائپ ہے، محفوظ ایڈمن لاگ اِن یا آن لائن ڈیٹابیس نہیں۔ حقیقی استعمال سے پہلے سرور، لاگ اِن اور بیک اپ لازمی شامل ہوں گے۔</p>
-<div id="adminList"></div>
-</section>
-</main><footer>PAخTOON MOVERS • Prototype — حقیقی بکنگ کی تصدیق ایڈمن کی منظوری سے ہوگی</footer>
+<p class="muted">WhatsApp: 0346 2299408۔ بکنگ کی درخواست آن لائن ڈیٹابیس میں محفوظ ہوگی۔ منظوری کے بعد سیٹ کنفرم ہوگی۔ زیرِ التوا درخواست 15 منٹ تک عارضی طور پر سیٹ روکتی ہے۔</p><p id="message" class="muted" aria-live="polite"></p></section>
+<section class="panel"><h2>ایڈمن لاگ اِن</h2><div id="loginArea">
+<label for="adminPassword">ایڈمن پاس ورڈ</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="پاس ورڈ درج کریں">
+<button class="primary" id="loginBtn">ایڈمن لاگ اِن</button></div>
+<div id="adminArea" hidden><div class="row"><strong>بکنگ مینجمنٹ</strong><button id="logoutBtn">لاگ آؤٹ</button></div><button class="primary" id="refreshBtn">بکنگ ریفریش کریں</button><div id="adminList"></div></div>
+<p class="muted">ایڈمن پاس ورڈ صرف Cloudflare کی محفوظ Environment Variable میں رکھا جائے گا۔</p></section>
+</main><footer>PAخTOON MOVERS • آن لائن بکنگ سسٹم</footer>
 <script>
 const stops=["کراچی","سکھر","لاہور","راولپنڈی","پشاور"];
 const fares={"0-1":1500,"0-2":4000,"0-3":6000,"0-4":7000,"1-2":3000,"1-3":5000,"1-4":6000,"2-3":2000,"2-4":4000,"3-4":3000};
-const $=id=>document.getElementById(id);
-const from=$("from"),to=$("to"),date=$("date"),grid=$("seatGrid");
+const $=id=>document.getElementById(id),from=$("from"),to=$("to"),date=$("date"),grid=$("seatGrid");
 stops.forEach((s,i)=>from.add(new Option(s,i)));
-function fillTo(){to.innerHTML="";for(let i=Number(from.value)+1;i<stops.length;i++)to.add(new Option(stops[i],i));}
+function fillTo(){to.innerHTML="";for(let i=Number(from.value)+1;i<stops.length;i++)to.add(new Option(stops[i],i))}
 from.value="0";fillTo();
 const today=new Date();today.setHours(0,0,0,0);const max=new Date(today);max.setDate(max.getDate()+29);
-const iso=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 date.min=iso(today);date.max=iso(max);date.value=iso(today);
-let selected=new Set();
-function key(){return date.value+"|"+from.value+"|"+to.value}
-function bookings(){return JSON.parse(localStorage.getItem("pm_bookings")||"[]")}
-function save(b){localStorage.setItem("pm_bookings",JSON.stringify(b))}
-function overlaps(a,b,c,d){return Math.max(a,c)<Math.min(b,d)}
-function isBusy(seat){return bookings().some(x=>x.status==="approved"&&x.date===date.value&&x.seats.includes(seat)&&overlaps(Number(from.value),Number(to.value),x.from,x.to))}
-function fare(){return fares[from.value+"-"+to.value]||0}
-function render(){
- $("unitFare").textContent=fare().toLocaleString("en-PK")+" روپے";
- grid.innerHTML="";
+let selected=new Set(),busy=new Set();
+const fare=()=>fares[from.value+"-"+to.value]||0;
+const money=n=>Number(n).toLocaleString("en-PK")+" روپے";
+async function loadSeats(){
+ const u=`/api/bookings?date=${encodeURIComponent(date.value)}&from=${from.value}&to=${to.value}`;
+ try{const r=await fetch(u);const d=await r.json();if(!r.ok)throw Error(d.error||"سیٹیں لوڈ نہیں ہوئیں");busy=new Set(d.busy);selected=new Set([...selected].filter(n=>!busy.has(n)));renderSeats();}catch(e){$("message").textContent=e.message}
+}
+function renderSeats(){
+ $("unitFare").textContent=money(fare());grid.innerHTML="";
  for(let n=1;n<=40;n++){
-  if(n%4===3){let aisle=document.createElement("div");aisle.style.cssText="display:flex;align-items:center;justify-content:center;color:#888;font-size:10px";aisle.textContent="راہداری";grid.appendChild(aisle)}
-  let b=document.createElement("button");b.className="seat";b.innerHTML="▣<small>"+n+"</small>";
-  if(isBusy(n)){b.classList.add("busy");b.disabled=true}
+  if(n%4===3){const aisle=document.createElement("div");aisle.style.cssText="display:flex;align-items:center;justify-content:center;color:#888;font-size:10px";aisle.textContent="راہداری";grid.append(aisle)}
+  const b=document.createElement("button");b.className="seat";b.innerHTML="▣<small>"+n+"</small>";
+  if(busy.has(n)){b.classList.add("busy");b.disabled=true}
   else if(selected.has(n))b.classList.add("chosen");
-  b.onclick=()=>{selected.has(n)?selected.delete(n):selected.add(n);render()};
-  grid.appendChild(b);
+  b.onclick=()=>{selected.has(n)?selected.delete(n):selected.add(n);renderSeats();};
+  grid.append(b);
  }
  const nums=[...selected].sort((a,b)=>a-b),total=nums.length*fare(),adv=nums.length*1000;
- $("selectedSeats").textContent=nums.join(", ")||"—";
- $("total").textContent=total.toLocaleString("en-PK")+" روپے";
- $("advance").textContent=adv.toLocaleString("en-PK")+" روپے";
- $("remaining").textContent=(total-adv).toLocaleString("en-PK")+" روپے";
- renderAdmin();
+ $("selectedSeats").textContent=nums.join(", ")||"—";$("total").textContent=money(total);$("advance").textContent=money(adv);$("remaining").textContent=money(total-adv);
 }
-function renderAdmin(){
- const list=$("adminList");list.innerHTML="";
- const all=bookings();
- if(!all.length){list.textContent="ابھی کوئی ڈیمو درخواست موجود نہیں۔";return}
- all.slice().reverse().forEach(x=>{
-  const div=document.createElement("div");div.className="admin-row";
-  const status=x.status==="pending"?"زیرِ التوا":x.status==="approved"?"منظور شدہ":"مسترد";
-  div.innerHTML=`<strong>${x.name}</strong> — ${x.date}<br>${stops[x.from]} → ${stops[x.to]}<br>سیٹیں: ${x.seats.join(", ")}<br>کل: ${x.total.toLocaleString("en-PK")} روپے • ایڈوانس: ${x.advance.toLocaleString("en-PK")} روپے<br><span class="status ${x.status}">${status}</span>`;
-  if(x.status==="pending"){
-   const actions=document.createElement("div");actions.className="actions";
-   const a=document.createElement("button");a.className="approve";a.textContent="Approve";
-   a.onclick=()=>{let bs=bookings();let other=bs.some(y=>y.id!==x.id&&y.status==="approved"&&y.date===x.date&&y.seats.some(s=>x.seats.includes(s))&&overlaps(x.from,x.to,y.from,y.to));if(other){alert("اس درخواست کی کوئی سیٹ اسی حصے میں پہلے سے منظور ہے۔");return;}let z=bs.find(y=>y.id===x.id);z.status="approved";save(bs);render()};
-   const r=document.createElement("button");r.className="reject";r.textContent="Reject";r.onclick=()=>{let bs=bookings();bs.find(y=>y.id===x.id).status="rejected";save(bs);render()};
-   actions.append(a,r);div.append(actions);
-  }
-  if(x.status==="approved"){const c=document.createElement("button");c.textContent="Cancel booking";c.onclick=()=>{let bs=bookings();bs.find(y=>y.id===x.id).status="rejected";save(bs);render()};div.append(c)}
-  list.append(div);
- });
-}
-from.onchange=()=>{fillTo();selected.clear();render()};
-to.onchange=()=>{selected.clear();render()};
-date.onchange=()=>{selected.clear();render()};
-$("send").onclick=()=>{
+async function refresh(){await loadSeats();renderSeats()}
+from.onchange=()=>{fillTo();selected.clear();refresh()};to.onchange=()=>{selected.clear();refresh()};date.onchange=()=>{selected.clear();refresh()};
+$("send").onclick=async()=>{
  const seats=[...selected].sort((a,b)=>a-b),name=$("passenger").value.trim(),phone=$("phone").value.trim();
  if(!seats.length||!name||!phone){alert("سیٹ منتخب کریں، نام اور موبائل نمبر درج کریں۔");return}
- const total=seats.length*fare(),advance=seats.length*1000;
- const item={id:Date.now(),date:date.value,from:Number(from.value),to:Number(to.value),seats,name,phone,total,advance,status:"pending"};
- const bs=bookings();
- const conflict=bs.some(x=>x.status==="approved"&&x.date===item.date&&x.seats.some(s=>seats.includes(s))&&overlaps(item.from,item.to,x.from,x.to));
- if(conflict){alert("منتخب سیٹ کا کچھ سفری حصہ پہلے سے منظور شدہ ہے۔");render();return}
- bs.push(item);save(bs);
- const msg=`PAخTOON MOVERS بکنگ درخواست%0Aنام: ${encodeURIComponent(name)}%0Aموبائل: ${encodeURIComponent(phone)}%0Aتاریخ: ${item.date}%0Aروٹ: ${stops[item.from]} سے ${stops[item.to]}%0Aسیٹیں: ${seats.join(", ")}%0Aکل کرایہ: ${total}%0Aایڈوانس: ${advance}%0Aباقی: ${total-advance}`;
- window.open("https://wa.me/923462299408?text="+msg,"_blank");
- selected.clear();render();alert("ڈیمو درخواست اس براؤزر میں محفوظ ہوگئی۔ ایڈمن پینل میں اسے Approve/Reject کیا جا سکتا ہے۔");
+ $("send").disabled=true;$("message").textContent="بکنگ محفوظ ہو رہی ہے...";
+ try{
+  const r=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:date.value,from:Number(from.value),to:Number(to.value),seats,name,phone})});
+  const d=await r.json();if(!r.ok)throw Error(d.error||"بکنگ محفوظ نہیں ہوئی");
+  const msg=`PAخTOON MOVERS بکنگ درخواست\nبکنگ نمبر: ${d.id}\nنام: ${name}\nموبائل: ${phone}\nتاریخ: ${date.value}\nروٹ: ${stops[from.value]} سے ${stops[to.value]}\nسیٹیں: ${seats.join(", ")}\nکل کرایہ: ${d.total}\nایڈوانس: ${d.advance}\nباقی: ${d.balance}`;
+  $("message").textContent="درخواست ڈیٹابیس میں محفوظ ہوگئی۔ WhatsApp کھولا جا رہا ہے۔";
+  window.open("https://wa.me/923462299408?text="+encodeURIComponent(msg),"_blank");
+  selected.clear();await refresh();
+ }catch(e){$("message").textContent=e.message;await refresh()}
+ finally{$("send").disabled=false}
 };
-render();
+function statusUr(s){return ({pending:"زیرِ التوا",approved:"منظور شدہ",rejected:"مسترد",cancelled:"منسوخ"})[s]||s}
+async function loadAdmin(){
+ const r=await fetch("/api/admin/bookings");const d=await r.json();if(!r.ok)throw Error(d.error||"ایڈمن ڈیٹا نہیں ملا");
+ const list=$("adminList");list.innerHTML="";
+ if(!d.bookings.length){list.textContent="ابھی کوئی بکنگ نہیں۔";return}
+ d.bookings.forEach(x=>{
+  const div=document.createElement("div");div.className="admin-row";
+  const title=document.createElement("strong");title.textContent=x.passenger_name+" — "+x.travel_date;div.append(title);
+  const info=document.createElement("div");info.textContent=`${x.from_name} → ${x.to_name} | سیٹیں: ${x.seats.join(", ")} | فون: ${x.phone} | کل: ${money(x.total)} | ایڈوانس: ${money(x.advance)} | باقی: ${money(x.total-x.advance)} | حالت: ${statusUr(x.status)}`;div.append(info);
+  const actions=document.createElement("div");actions.className="actions";
+  for(const [st,label,cls] of [["approved","منظور کریں","approve"],["rejected","مسترد کریں","reject"],["cancelled","منسوخ کریں","cancel"]]){
+   const b=document.createElement("button");b.textContent=label;b.className=cls;b.disabled=x.status===st||x.status==="cancelled"||x.status==="rejected";
+   b.onclick=async()=>{if(!confirm("کیا آپ اس بکنگ کی حالت تبدیل کرنا چاہتے ہیں؟"))return;const res=await fetch("/api/admin/bookings/"+encodeURIComponent(x.id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:st})});const v=await res.json();if(!res.ok){alert(v.error||"عمل مکمل نہیں ہوا");return}await loadAdmin();await refresh()};
+   actions.append(b);
+  }
+  div.append(actions);list.append(div);
+ });await refresh();
+}
+async function checkAdmin(){
+ const r=await fetch("/api/me");const d=await r.json();$("loginArea").hidden=!!d.admin;$("adminArea").hidden=!d.admin;if(d.admin){try{await loadAdmin()}catch(e){$("adminList").textContent=e.message}}
+}
+$("loginBtn").onclick=async()=>{const password=$("adminPassword").value;const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok){alert(d.error||"لاگ اِن ناکام");return}$("adminPassword").value="";await checkAdmin()};
+$("logoutBtn").onclick=async()=>{await fetch("/api/logout",{method:"POST"});await checkAdmin()};
+$("refreshBtn").onclick=()=>loadAdmin().catch(e=>alert(e.message));
+refresh();checkAdmin();
 </script></body></html>
