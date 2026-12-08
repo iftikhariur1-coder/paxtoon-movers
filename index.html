@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111"><link rel="manifest" href="manifest.webmanifest">
-<title>PAخTOON MOVERS — آن لائن بکنگ</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>⁦PAخTOON MOVERS⁩ — آن لائن بکنگ</title>
 <style>
 :root{--red:#c62828;--ink:#111;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#f3f4f6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Nastaliq Urdu",Arial,sans-serif;color:#171717}
@@ -22,10 +23,15 @@ button.whatsapp{background:#168447}button:disabled{opacity:.45;cursor:not-allowe
 .note{background:#fff7df;padding:10px;border-radius:10px;font-size:13px;line-height:1.7}
 footer{text-align:center;color:#666;font-size:12px;padding:20px}
 @media(max-width:480px){.row{grid-template-columns:1fr}.seats{gap:5px}.seat{padding:8px 2px}}
+#offlineBar{position:sticky;top:0;z-index:5;background:#b00020;color:#fff;text-align:center;padding:10px}[hidden]{display:none!important}
+#receiptModal{position:fixed;inset:0;z-index:20;background:#000c;overflow:auto;padding:12px}#receiptModal .box{max-width:600px;margin:auto;background:#fff;border-radius:14px;padding:12px}#receiptModal img{width:100%;display:block}
+@media print{@page{size:A4;margin:0}body:has(#receiptModal)>:not(#receiptModal){display:none!important}#receiptModal{position:static;padding:0;background:#fff;overflow:visible}#receiptModal .box{max-width:none;padding:0}#receiptModal button,#receiptModal p{display:none}}
 </style></head>
 <body>
-<header><img src="logo.png" alt="PAخTOON MOVERS logo"><p>روزانہ کراچی سے رات 8 بجے روانگی • انٹر سٹی بس بکنگ</p></header>
+<div id="offlineBar" role="status" hidden>آپ آف لائن ہیں۔ بکنگ کے لیے انٹرنیٹ ضروری ہے۔</div>
+<header><img src="logo.png" alt="⁦PAخTOON MOVERS⁩ logo"><p>روزانہ کراچی سے رات 8 بجے روانگی • انٹر سٹی بس بکنگ</p></header>
 <main>
+<button class="primary" id="installBtn" hidden>ایپ انسٹال کریں</button>
 <section class="panel"><h2>بس ٹکٹ بکنگ</h2>
 <div class="row"><div><label for="from">کہاں سے؟</label><select id="from"></select></div><div><label for="to">کہاں تک؟</label><select id="to"></select></div></div>
 <label for="date">سفر کی تاریخ — اگلے 30 دن</label><input id="date" type="date">
@@ -48,7 +54,7 @@ footer{text-align:center;color:#666;font-size:12px;padding:20px}
 <button class="primary" id="loginBtn">ایڈمن لاگ اِن</button></div>
 <div id="adminArea" hidden><div class="row"><strong>بکنگ مینجمنٹ</strong><button id="logoutBtn">لاگ آؤٹ</button></div><button class="primary" id="refreshBtn">بکنگ ریفریش کریں</button><div id="adminList"></div></div>
 <p class="muted">ایڈمن پاس ورڈ صرف Cloudflare کی محفوظ Environment Variable میں رکھا جائے گا۔</p></section>
-</main><footer>PAخTOON MOVERS • آن لائن بکنگ سسٹم</footer>
+</main><footer>⁦PAخTOON MOVERS⁩ • آن لائن بکنگ سسٹم</footer>
 <script>
 const stops=["کراچی","سکھر","لاہور","راولپنڈی","پشاور"];
 const fares={"0-1":1500,"0-2":4000,"0-3":6000,"0-4":7000,"1-2":3000,"1-3":5000,"1-4":6000,"2-3":2000,"2-4":4000,"3-4":3000};
@@ -84,11 +90,12 @@ from.onchange=()=>{fillTo();selected.clear();refresh()};to.onchange=()=>{selecte
 $("send").onclick=async()=>{
  const seats=[...selected].sort((a,b)=>a-b),name=$("passenger").value.trim(),phone=$("phone").value.trim();
  if(!seats.length||!name||!phone){alert("سیٹ منتخب کریں، نام اور موبائل نمبر درج کریں۔");return}
+ if(!navigator.onLine){alert("آپ آف لائن ہیں۔ بکنگ کے لیے انٹرنیٹ ضروری ہے۔");return}
  $("send").disabled=true;$("message").textContent="بکنگ محفوظ ہو رہی ہے...";
  try{
   const r=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:date.value,from:Number(from.value),to:Number(to.value),seats,name,phone})});
   const d=await r.json();if(!r.ok)throw Error(d.error||"بکنگ محفوظ نہیں ہوئی");
-  const msg=`PAخTOON MOVERS بکنگ درخواست\nبکنگ نمبر: ${d.id}\nنام: ${name}\nموبائل: ${phone}\nتاریخ: ${date.value}\nروٹ: ${stops[from.value]} سے ${stops[to.value]}\nسیٹیں: ${seats.join(", ")}\nکل کرایہ: ${d.total}\nایڈوانس: ${d.advance}\nباقی: ${d.balance}`;
+  const msg=`⁦PAخTOON MOVERS⁩ بکنگ درخواست\nبکنگ نمبر: ${d.id}\nنام: ${name}\nموبائل: ${phone}\nتاریخ: ${date.value}\nروٹ: ${stops[from.value]} سے ${stops[to.value]}\nسیٹیں: ${seats.join(", ")}\nکل کرایہ: ${d.total}\nایڈوانس: ${d.advance}\nباقی: ${d.balance}`;
   $("message").textContent="درخواست ڈیٹابیس میں محفوظ ہوگئی۔ WhatsApp کھولا جا رہا ہے۔";
   window.open("https://wa.me/923462299408?text="+encodeURIComponent(msg),"_blank");
   selected.clear();await refresh();
@@ -101,57 +108,96 @@ const SIGNATURE_DATA = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACBcAAAQRCA
 function escapeHtml(value){
  return String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function makeReceipt(x){
- if(x.status!=="approved"){alert("رسید صرف منظور شدہ بکنگ کی بنے گی۔");return}
- const w=window.open("","_blank");
- if(!w){alert("رسید کھولنے کے لیے براوزر میں Pop-ups کی اجازت دیں۔");return}
- const rows=[
-  ["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],
-  ["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],
-  ["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)],
-  ["وصول شدہ ایڈوانس",money(x.advance)],["باقی رقم",money(x.total-x.advance)]
- ];
- const table=rows.map(([k,v])=>`<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`).join("");
- const html=`<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8">
- <meta name="viewport" content="width=device-width,initial-scale=1">
- <title>بکنگ رسید - ${escapeHtml(x.id)}</title><style>
- *{box-sizing:border-box}body{font-family:Arial,"Noto Nastaliq Urdu",sans-serif;color:#171717;margin:0;padding:24px;background:#fff}
- .receipt{max-width:760px;margin:auto;border:2px solid #222;border-radius:14px;padding:24px}
- header{text-align:center;border-bottom:2px solid #222;padding-bottom:14px;margin-bottom:18px}
- header img{max-width:220px;max-height:85px;object-fit:contain}
- h1{font-size:24px;margin:8px 0 4px}.sub{font-size:13px;color:#555}
- .confirmed{display:inline-block;background:#e4f5e9;color:#126b36;padding:6px 16px;border-radius:20px;font-weight:bold;margin:12px 0}
- table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #bbb;padding:11px 12px;text-align:right;font-size:15px}
- th{width:38%;background:#f3f4f6}
- .foot{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:34px}
- .sign{text-align:center;min-width:190px}.sign img{width:180px;height:85px;object-fit:contain;display:block;margin:0 auto}
- .sign div{border-top:1px solid #333;padding-top:7px;font-size:13px}
- .small{font-size:12px;color:#555;margin-top:24px;text-align:center}
- .print{display:block;margin:18px auto;padding:12px 24px;background:#111;color:#fff;border:0;border-radius:8px;font-size:16px}
- @page{size:A4;margin:14mm}@media print{body{padding:0}.receipt{border:1.5px solid #222;border-radius:0;padding:16px}.print{display:none}}
- </style></head><body><article class="receipt">
- <header><img src="logo.png" alt="PAخTOON MOVERS"><h1 dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center">PAخTOON MOVERS</h1>
- <div class="sub">آن لائن بس بکنگ — سفر کی رسید</div><div class="confirmed">بکنگ منظور شدہ</div></header>
- <table>${table}</table>
- <div class="foot"><div class="sub">براہِ کرم سفر کے وقت یہ رسید ساتھ رکھیں۔<br>ویب سائٹ: paxtoon-movers.pages.dev</div>
- <div class="sign"><img src="${SIGNATURE_DATA}" alt="دستخط"><div>انتظامیہ کے دستخط</div></div></div>
- <div class="small">یہ رسید PAخTOON MOVERS کے بکنگ سسٹم سے جاری کی گئی ہے۔</div>
- </article>
- <button class="print" onclick="window.print()">PDF محفوظ کریں / پرنٹ کریں</button>
- <button class="print" style="background:#168447" onclick="sendReceiptWhatsApp()">WhatsApp پر رسید بھیجیں</button>
- <p style="text-align:center;font-size:13px;color:#555">پہلے PDF محفوظ کریں، پھر WhatsApp کھول کر PDF فائل منسلک کرکے بھیج دیں۔</p>
- <script>
- function sendReceiptWhatsApp(){
-   let phone="${escapeHtml(x.phone)}".replace(/\\D/g,"");
-   if(phone.startsWith("0")) phone="92"+phone.slice(1);
-   if(!phone.startsWith("92")) phone="92"+phone;
-   const message="PAخTOON MOVERS کی منظور شدہ بکنگ رسید\\nبکنگ نمبر: ${escapeHtml(x.id)}\\nمسافر: ${escapeHtml(x.passenger_name)}\\nسفر: ${escapeHtml(x.from_name)} سے ${escapeHtml(x.to_name)}\\nتاریخ: ${escapeHtml(x.travel_date)}\\nسیٹیں: ${(x.seats||[]).join(", ")}\\nبراہِ کرم منسلک PDF رسید ملاحظہ کریں۔";
-   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+const LTR=s=>"\u2066"+s+"\u2069";
+const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+function waPhone(p){
+ let n=String(p||"").replace(/[۰-۹٠-٩]/g,c=>c.charCodeAt(0)&15).replace(/\D/g,"").replace(/^00/,"");
+ if(n.startsWith("920"))n="92"+n.slice(3);else if(n.startsWith("0"))n="92"+n.slice(1);else if(n.length===10&&n[0]==="3")n="92"+n;
+ return n;
+}
+async function drawReceipt(x){
+ const logo=await loadImg("logo.png"),sign=await loadImg(SIGNATURE_DATA);
+ if(!logo||!sign)throw Error("لوگو یا دستخط لوڈ نہیں ہوئے۔ logo.png اور انٹرنیٹ چیک کریں۔");
+ const c=document.createElement("canvas");c.width=1240;c.height=1754;const g=c.getContext("2d");
+ const font=(s,b)=>g.font=`${b?"bold ":""}${s}px Arial,"Noto Nastaliq Urdu",sans-serif`;
+ const text=(t,px,py,align="center",w=1040,color="#171717",dir="rtl")=>{g.direction=dir;g.textAlign=align;g.fillStyle=color;g.fillText(t,px,py,w)};
+ const fit=(img,cx,top,w,h)=>{const k=Math.min(w/img.width,h/img.height);g.drawImage(img,cx-img.width*k/2,top+(h-img.height*k)/2,img.width*k,img.height*k)};
+ g.fillStyle="#fff";g.fillRect(0,0,1240,1754);g.textBaseline="middle";
+ g.fillStyle="#050505";g.beginPath();g.roundRect(370,85,500,200,18);g.fill();
+ fit(logo,620,100,460,170);
+ font(48,1);text("PAخTOON MOVERS",620,315,"center",1040,"#171717","ltr");
+ font(26);text("آن لائن بس بکنگ — سفر کی رسید",620,375,"center",1040,"#555");
+ g.fillStyle="#e4f5e9";g.beginPath();g.roundRect(470,410,300,64,32);g.fill();
+ font(28,1);text("بکنگ منظور شدہ",620,442,"center",280,"#126b36");
+ g.fillStyle="#222";g.fillRect(100,500,1040,4);
+ const rows=[["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)],["وصول شدہ ایڈوانس",money(x.advance)],["باقی رقم",money(x.total-x.advance)]];
+ let y=535;g.strokeStyle="#bbb";g.lineWidth=2;
+ for(const [k,v] of rows){
+  font(30);const lines=[""];
+  for(const word of String(v??"").split(" ")){const i=lines.length-1,t=(lines[i]+" "+word).trim();if(lines[i]&&g.measureText(t).width>590)lines.push(word);else lines[i]=t}
+  const h=Math.max(78,lines.length*46+30);
+  g.fillStyle="#f3f4f6";g.fillRect(745,y,395,h);g.strokeRect(100,y,1040,h);g.strokeRect(745,y,395,h);
+  font(30,1);text(k,1115,y+h/2,"right",350);
+  font(30);lines.forEach((l,i)=>text(l,720,y+h/2+(i-(lines.length-1)/2)*46,"right",590,"#171717",k==="سیٹ نمبر"?"ltr":"rtl"));
+  y+=h;
  }
- window.addEventListener("load",()=>setTimeout(()=>window.print(),700));
- <\/script>
- </body></html>`;
- w.document.open();w.document.write(html);w.document.close();
+ const f=Math.max(y+50,1390);
+ font(25);text("براہِ کرم سفر کے وقت یہ رسید ساتھ رکھیں۔",1140,f+90,"right",640,"#555");
+ text("ویب سائٹ: "+LTR("paxtoon-movers.pages.dev"),1140,f+140,"right",640,"#555");
+ fit(sign,290,f,360,170);g.fillStyle="#333";g.fillRect(110,f+180,360,2);
+ text("انتظامیہ کے دستخط",290,f+212);
+ text("یہ رسید "+LTR("PAخTOON MOVERS")+" کے بکنگ سسٹم سے جاری کی گئی ہے۔",620,1655,"center",1040,"#555");
+ g.strokeStyle="#222";g.lineWidth=4;g.beginPath();g.roundRect(55,55,1130,1644,24);g.stroke();
+ return c;
+}
+// ایک صفحے کی A4 پی ڈی ایف (کسی بیرونی لائبریری کے بغیر)
+function canvasToPdf(c){
+ const jpg=Uint8Array.from(atob(c.toDataURL("image/jpeg",.92).split(",")[1]),ch=>ch.charCodeAt(0));
+ const parts=[],offs=[],enc=new TextEncoder();let len=0;
+ const add=d=>{const b=typeof d==="string"?enc.encode(d):d;parts.push(b);len+=b.length};
+ const obj=(n,...d)=>{offs[n]=len;add(n+" 0 obj\n");d.forEach(add);add("\nendobj\n")};
+ const draw="q 595 0 0 842 0 0 cm /Im0 Do Q";
+ add("%PDF-1.4\n");
+ obj(1,"<</Type/Catalog/Pages 2 0 R>>");
+ obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+ obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>");
+ obj(4,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`,jpg,"\nendstream");
+ obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+ const xref=len;
+ add("xref\n0 6\n0000000000 65535 f \n"+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:"application/pdf"});
+}
+async function makeReceipt(old){
+ if(!navigator.onLine){alert("رسید بنانے کے لیے انٹرنیٹ ضروری ہے۔");return}
+ try{
+  // رسید سے پہلے تازہ منظوری کی تصدیق
+  const r=await fetch("/api/admin/bookings",{cache:"no-store"}),d=await r.json();
+  if(!r.ok)throw Error(d.error||"ایڈمن ڈیٹا نہیں ملا");
+  const x=d.bookings.find(b=>b.id===old.id);
+  if(!x||x.status!=="approved"){alert("رسید صرف منظور شدہ بکنگ کی بنے گی۔");return}
+  const canvas=await drawReceipt(x);
+  const file=new File([canvasToPdf(canvas)],`receipt-${String(x.id).replace(/[^\w-]/g,"")}.pdf`,{type:"application/pdf"});
+  showReceipt(x,canvas,file);
+ }catch(e){alert(e.message)}
+}
+function showReceipt(x,canvas,file){
+ $("receiptModal")?.remove();
+ const phone=waPhone(x.phone),msg=LTR("PAخTOON MOVERS")+" کی جانب سے آپ کی منظور شدہ بکنگ کی رسید منسلک ہے۔ شکریہ۔";
+ const m=document.createElement("div");m.id="receiptModal";
+ m.innerHTML=`<div class="box"><img alt="بکنگ رسید"><p class="note">مسافر کا WhatsApp: <bdi dir="ltr"></bdi><br>Share بٹن دبائیں، WhatsApp چنیں، پھر مسافر کی چیٹ منتخب کریں (نمبر کاپی ہو جائے گا)۔</p>
+ <button class="primary whatsapp">WhatsApp پر PDF بھیجیں (Share)</button><button class="primary">PDF ڈاؤن لوڈ کر کے مسافر کی چیٹ کھولیں</button><button class="primary">PDF ڈاؤن لوڈ کریں</button><button class="primary">پرنٹ کریں</button><button class="primary">بند کریں</button></div>`;
+ m.querySelector("img").src=canvas.toDataURL("image/png");m.querySelector("bdi").textContent="+"+phone;
+ const download=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+ const chat=()=>{download();window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank")};
+ const [share,openChat,save,print,close]=m.querySelectorAll("button");
+ share.onclick=async()=>{
+  if(!navigator.canShare?.({files:[file]})){alert("اس براؤزر میں براہِ راست PDF شیئر ممکن نہیں۔ PDF ڈاؤن لوڈ ہوگی؛ چیٹ میں اسے خود منسلک کریں۔");chat();return}
+  navigator.clipboard?.writeText("+"+phone).catch(()=>{});
+  try{await navigator.share({files:[file],text:msg})}
+  catch(e){if(e.name!=="AbortError")alert("شیئر نہیں ہو سکا۔ نیچے والا ڈاؤن لوڈ والا بٹن استعمال کریں۔")}
+ };
+ openChat.onclick=chat;save.onclick=download;print.onclick=()=>window.print();close.onclick=()=>m.remove();
+ document.body.append(m);
 }
 
 async function loadAdmin(){
@@ -211,4 +257,11 @@ $("loginBtn").onclick=async()=>{
 $("logoutBtn").onclick=async()=>{await fetch("/api/logout",{method:"POST"});await checkAdmin()};
 $("refreshBtn").onclick=()=>loadAdmin().catch(e=>alert(e.message));
 refresh();checkAdmin();
+const netState=()=>$("offlineBar").hidden=navigator.onLine;netState();
+addEventListener("offline",netState);addEventListener("online",()=>{netState();$("message").textContent="";refresh();checkAdmin()});
+let installEvent;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;$("installBtn").hidden=true};
+addEventListener("appinstalled",()=>$("installBtn").hidden=true);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(console.warn);
 </script></body></html>
