@@ -114,9 +114,35 @@ async function loadAdmin(){
  });await refresh();
 }
 async function checkAdmin(){
- const r=await fetch("/api/me");const d=await r.json();$("loginArea").hidden=!!d.admin;$("adminArea").hidden=!d.admin;if(d.admin){try{await loadAdmin()}catch(e){$("adminList").textContent=e.message}}
+ try {
+  const r=await fetch("/api/me");
+  const d=await r.json();
+  const isAdmin=r.ok && d.role==="admin";
+  $("loginArea").hidden=isAdmin;
+  $("adminArea").hidden=!isAdmin;
+  if(isAdmin){
+   try { await loadAdmin(); }
+   catch(e) { $("adminList").textContent=e.message; }
+  }
+ } catch(e) {
+  $("loginArea").hidden=false;
+  $("adminArea").hidden=true;
+  $("adminList").textContent="ایڈمن اسٹیٹس چیک نہیں ہوسکا: "+e.message;
+ }
 }
-$("loginBtn").onclick=async()=>{const password=$("adminPassword").value;const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok){alert(d.error||"لاگ اِن ناکام");return}$("adminPassword").value="";await checkAdmin()};
+$("loginBtn").onclick=async()=>{
+ const password=$("adminPassword").value;
+ if(!password){alert("ایڈمن پاس ورڈ درج کریں۔");return}
+ $("loginBtn").disabled=true;
+ try {
+  const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||"لاگ اِن ناکام");
+  $("adminPassword").value="";
+  await checkAdmin();
+ } catch(e) { alert(e.message); }
+ finally { $("loginBtn").disabled=false; }
+};
 $("logoutBtn").onclick=async()=>{await fetch("/api/logout",{method:"POST"});await checkAdmin()};
 $("refreshBtn").onclick=()=>loadAdmin().catch(e=>alert(e.message));
 refresh();checkAdmin();
