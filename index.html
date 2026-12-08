@@ -136,8 +136,20 @@ function makeReceipt(x){
  <div class="foot"><div class="sub">براہِ کرم سفر کے وقت یہ رسید ساتھ رکھیں۔<br>ویب سائٹ: paxtoon-movers.pages.dev</div>
  <div class="sign"><img src="${SIGNATURE_DATA}" alt="دستخط"><div>انتظامیہ کے دستخط</div></div></div>
  <div class="small">یہ رسید PAخTOON MOVERS کے بکنگ سسٹم سے جاری کی گئی ہے۔</div>
- </article><button class="print" onclick="window.print()">PDF محفوظ کریں / پرنٹ کریں</button>
- <script>window.addEventListener("load",()=>setTimeout(()=>window.print(),700));<\/script>
+ </article>
+ <button class="print" onclick="window.print()">PDF محفوظ کریں / پرنٹ کریں</button>
+ <button class="print" style="background:#168447" onclick="sendReceiptWhatsApp()">WhatsApp پر رسید بھیجیں</button>
+ <p style="text-align:center;font-size:13px;color:#555">پہلے PDF محفوظ کریں، پھر WhatsApp کھول کر PDF فائل منسلک کرکے بھیج دیں۔</p>
+ <script>
+ function sendReceiptWhatsApp(){
+   let phone="${escapeHtml(x.phone)}".replace(/\\D/g,"");
+   if(phone.startsWith("0")) phone="92"+phone.slice(1);
+   if(!phone.startsWith("92")) phone="92"+phone;
+   const message="PAخTOON MOVERS کی منظور شدہ بکنگ رسید\\nبکنگ نمبر: ${escapeHtml(x.id)}\\nمسافر: ${escapeHtml(x.passenger_name)}\\nسفر: ${escapeHtml(x.from_name)} سے ${escapeHtml(x.to_name)}\\nتاریخ: ${escapeHtml(x.travel_date)}\\nسیٹیں: ${(x.seats||[]).join(", ")}\\nبراہِ کرم منسلک PDF رسید ملاحظہ کریں۔";
+   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+ }
+ window.addEventListener("load",()=>setTimeout(()=>window.print(),700));
+ <\/script>
  </body></html>`;
  w.document.open();w.document.write(html);w.document.close();
 }
