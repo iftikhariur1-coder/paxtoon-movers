@@ -1,0 +1,10 @@
+{
+  "name": "PAخTOON MOVERS",
+  "short_name": "PAخTOON",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#111111",
+  "lang": "ur",
+  "dir": "rtl"
+}
