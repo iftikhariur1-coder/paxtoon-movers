@@ -1,10 +1,28 @@
 {
-  "name": "PAخTOON MOVERS",
+  "id": "./",
+  "name": "PAخTOON MOVERS — آن لائن بکنگ",
   "short_name": "PAخTOON",
-  "start_url": "./index.html",
+  "description": "PAخTOON MOVERS آن لائن بس بکنگ",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f3f4f6",
   "theme_color": "#111111",
-  "lang": "ur",
-  "dir": "rtl"
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
