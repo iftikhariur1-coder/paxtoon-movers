@@ -140,9 +140,10 @@ async function drawReceipt(x){
  font(26);text("آن لائن بس بکنگ — سفر کی رسید",620,375,"center",1040,"#555");
  g.fillStyle="#e4f5e9";g.beginPath();g.roundRect(470,410,300,64,32);g.fill();
  font(28,1);text("بکنگ منظور شدہ",620,442,"center",280,"#126b36");
- g.fillStyle="#222";g.fillRect(100,500,1040,4);
+ font(27,1);text("Thank you for booking with us. Have a safe and pleasant journey!",620,524,"center",1040,"#c62828","ltr");
+ g.fillStyle="#222";g.fillRect(100,560,1040,4);
  const rows=[["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)],["وصول شدہ ایڈوانس",money(x.advance)],["باقی رقم",money(x.total-x.advance)]];
- let y=535;g.strokeStyle="#bbb";g.lineWidth=2;
+ let y=595;g.strokeStyle="#bbb";g.lineWidth=2;
  for(const [k,v] of rows){
   font(30);const lines=[""];
   for(const word of String(v??"").split(" ")){const i=lines.length-1,t=(lines[i]+" "+word).trim();if(lines[i]&&g.measureText(t).width>590)lines.push(word);else lines[i]=t}
@@ -158,7 +159,6 @@ async function drawReceipt(x){
  font(28,1);text("رابطہ نمبر: "+LTR("03462299408"),1140,f+190,"right",640);
  fit(sign,290,f,360,170);g.fillStyle="#333";g.fillRect(110,f+180,360,2);
  text("انتظامیہ کے دستخط",290,f+212);
- font(27,1);text("Thank you for booking with us. Have a safe and pleasant journey!",620,1630,"center",1040,"#c62828","ltr");
  font(23);text("یہ رسید "+LTR("PAخTOON MOVERS")+" کے بکنگ سسٹم سے جاری کی گئی ہے۔",620,1672,"center",1040,"#555");
  g.strokeStyle="#222";g.lineWidth=4;g.beginPath();g.roundRect(55,55,1130,1644,24);g.stroke();
  return c;
