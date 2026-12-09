@@ -54,8 +54,6 @@ main>section:nth-of-type(4){grid-column:1/-1}
 <section class="panel"><h2>بکنگ کا خلاصہ</h2>
 <div class="summary"><span>منتخب سیٹیں</span><strong id="selectedSeats">—</strong></div>
 <div class="summary"><span>کل کرایہ</span><strong id="total">0 روپے</strong></div>
-<div class="summary"><span>ایڈوانس (1,000 فی سیٹ)</span><strong id="advance">0 روپے</strong></div>
-<div class="summary"><span>باقی رقم</span><strong id="remaining">0 روپے</strong></div>
 <label for="passenger">مسافر کا نام</label><input id="passenger" placeholder="اپنا پورا نام">
 <label for="phone">موبائل نمبر</label><input id="phone" inputmode="tel" placeholder="03XXXXXXXXX">
 <button class="primary whatsapp" id="send">WhatsApp پر بکنگ درخواست بھیجیں</button>
@@ -93,8 +91,8 @@ function renderSeats(){
   b.onclick=()=>{selected.has(n)?selected.delete(n):selected.add(n);renderSeats();};
   grid.append(b);
  }
- const nums=[...selected].sort((a,b)=>a-b),total=nums.length*fare(),adv=nums.length*1000;
- $("selectedSeats").textContent=nums.join(", ")||"—";$("total").textContent=money(total);$("advance").textContent=money(adv);$("remaining").textContent=money(total-adv);
+ const nums=[...selected].sort((a,b)=>a-b),total=nums.length*fare();
+ $("selectedSeats").textContent=nums.join(", ")||"—";$("total").textContent=money(total);
 }
 async function refresh(){await loadSeats();renderSeats()}
 from.onchange=()=>{fillTo();selected.clear();refresh()};to.onchange=()=>{selected.clear();refresh()};date.onchange=()=>{selected.clear();refresh()};
@@ -106,7 +104,7 @@ $("send").onclick=async()=>{
  try{
   const r=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:date.value,from:Number(from.value),to:Number(to.value),seats,name,phone})});
   const d=await r.json();if(!r.ok)throw Error(d.error||"بکنگ محفوظ نہیں ہوئی");
-  const msg=`⁦PAخTOON MOVERS⁩ بکنگ درخواست\nبکنگ نمبر: ${d.id}\nنام: ${name}\nموبائل: ${phone}\nتاریخ: ${date.value}\nروٹ: ${stops[from.value]} سے ${stops[to.value]}\nسیٹیں: ${seats.join(", ")}\nکل کرایہ: ${d.total}\nایڈوانس: ${d.advance}\nباقی: ${d.balance}`;
+  const msg=`⁦PAخTOON MOVERS⁩ بکنگ درخواست\nبکنگ نمبر: ${d.id}\nنام: ${name}\nموبائل: ${phone}\nتاریخ: ${date.value}\nروٹ: ${stops[from.value]} سے ${stops[to.value]}\nسیٹیں: ${seats.join(", ")}\nکل کرایہ: ${d.total}`;
   $("message").textContent="درخواست ڈیٹابیس میں محفوظ ہوگئی۔ WhatsApp کھولا جا رہا ہے۔";
   window.open("https://wa.me/923462299408?text="+encodeURIComponent(msg),"_blank");
   selected.clear();await refresh();
@@ -142,7 +140,7 @@ async function drawReceipt(x){
  font(28,1);text("بکنگ منظور شدہ",620,442,"center",280,"#126b36");
  font(27,1);text("Thank you for booking with us. Have a safe and pleasant journey!",620,524,"center",1040,"#c62828","ltr");
  g.fillStyle="#222";g.fillRect(100,560,1040,4);
- const rows=[["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)],["وصول شدہ ایڈوانس",money(x.advance)],["باقی رقم",money(x.total-x.advance)]];
+ const rows=[["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)]];
  let y=595;g.strokeStyle="#bbb";g.lineWidth=2;
  for(const [k,v] of rows){
   font(30);const lines=[""];
@@ -220,7 +218,7 @@ async function loadAdmin(){
  d.bookings.forEach(x=>{
   const div=document.createElement("div");div.className="admin-row";
   const title=document.createElement("strong");title.textContent=x.passenger_name+" — "+x.travel_date;div.append(title);
-  const info=document.createElement("div");info.textContent=`${x.from_name} → ${x.to_name} | سیٹیں: ${x.seats.join(", ")} | فون: ${x.phone} | کل: ${money(x.total)} | ایڈوانس: ${money(x.advance)} | باقی: ${money(x.total-x.advance)} | حالت: ${statusUr(x.status)}`;div.append(info);
+  const info=document.createElement("div");info.textContent=`${x.from_name} → ${x.to_name} | سیٹیں: ${x.seats.join(", ")} | فون: ${x.phone} | کل: ${money(x.total)} | حالت: ${statusUr(x.status)}`;div.append(info);
   const actions=document.createElement("div");actions.className="actions";
   for(const [st,label,cls] of [["approved","منظور کریں","approve"],["rejected","مسترد کریں","reject"],["cancelled","منسوخ کریں","cancel"]]){
    const b=document.createElement("button");b.textContent=label;b.className=cls;b.disabled=x.status===st||x.status==="cancelled"||x.status==="rejected";
