@@ -2,33 +2,32 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10246b"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>⁦PAخTOON MOVERS⁩ — آن لائن بکنگ</title>
 <style>
-:root{--red:#c62828;--ink:#111;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#f3f4f6}
+:root{--red:#e3181d;--navy:#10246b;--yellow:#ffc20e;--ink:#10246b;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#e6f1fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Nastaliq Urdu",Arial,sans-serif;color:#171717}
-header{background:#050505;color:white;padding:16px;text-align:center}header img{max-width:min(94%,520px);max-height:115px;object-fit:contain}header p{margin:8px 0 0;color:#ddd;font-size:13px}
-main{max-width:850px;margin:18px auto;padding:0 12px}.panel{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #0000000b}
-h2{font-size:19px;margin:0 0 12px}label{display:block;font-weight:650;margin:10px 0 5px}select,input,button{font:inherit}
+header{background:linear-gradient(#10246b,#0b1a52);color:white;padding:0 0 12px;text-align:center;border-bottom:5px solid var(--yellow)}header img{max-width:100%;height:auto}header p{margin:10px 12px 0;color:#fff;font-size:15px;font-weight:700;line-height:1.9}header p b{color:var(--yellow)}
+main{max-width:850px;margin:18px auto;padding:0 12px}.panel{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #10246b1a;border-top:4px solid var(--yellow)}
+h2{font-size:19px;margin:0 0 12px;color:var(--navy)}label{display:block;font-weight:650;margin:10px 0 5px}select,input,button{font:inherit}
 select,input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;background:white}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#666;font-size:13px}.fare{font-size:24px;color:var(--green);font-weight:800}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#666;font-size:13px}.fare{font-size:24px;color:var(--red);font-weight:800}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px}
 .seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.seat{border:0;border-radius:10px;padding:10px 3px;color:#fff;background:var(--green);cursor:pointer}.seat.chosen{background:var(--blue)}.seat.busy{background:#c62828;cursor:not-allowed}.seat.pending{background:#d88900;cursor:not-allowed}.seat small{display:block;font-size:11px}
-button.primary{background:#111;color:#fff;border:0;border-radius:11px;padding:13px 16px;width:100%;cursor:pointer;font-weight:700;margin-top:12px}
+button.primary{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:13px 16px;width:100%;cursor:pointer;font-weight:700;margin-top:12px}
 button.whatsapp{background:#168447}button:disabled{opacity:.45;cursor:not-allowed}
 .summary{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}.admin-row{border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0;line-height:1.8}
 .status{font-size:12px;font-weight:700}.pending{color:#b77900}.approved{color:#168447}.rejected,.cancelled{color:#b00020}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:0;padding:8px 10px;border-radius:8px;cursor:pointer}.approve{background:#dff4e6}.reject,.cancel{background:#ffe3e3}
-.note{background:#fff7df;padding:10px;border-radius:10px;font-size:13px;line-height:1.7}
-footer{text-align:center;color:#666;font-size:12px;padding:20px}
+.note{background:#fff4c9;padding:10px;border-radius:10px;font-size:13px;line-height:1.7}
+footer{text-align:center;color:#10246b;font-size:12px;padding:20px}
 @media(max-width:480px){.row{grid-template-columns:1fr}.seats{gap:5px}.seat{padding:8px 2px}}
 #offlineBar{position:sticky;top:0;z-index:5;background:#b00020;color:#fff;text-align:center;padding:10px}[hidden]{display:none!important}
 #receiptModal{position:fixed;inset:0;z-index:20;background:#000c;overflow:auto;padding:12px}#receiptModal .box{max-width:600px;margin:auto;background:#fff;border-radius:14px;padding:12px}#receiptModal img{width:100%;display:block}
 @media print{@page{size:A4;margin:0}body:has(#receiptModal)>:not(#receiptModal){display:none!important}#receiptModal{position:static;padding:0;background:#fff;overflow:visible}#receiptModal .box{max-width:none;padding:0}#receiptModal button,#receiptModal p{display:none}}
-header #cover{display:block;width:100%;max-width:850px;height:auto;max-height:none;margin:-16px auto 12px}
+header #cover{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto}
 @media(min-width:900px){
-header #cover{max-width:1200px;height:440px;object-fit:cover;object-position:center 65%}
 main{max-width:1200px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start;padding:0 20px}
 #installBtn{grid-column:1/-1;justify-self:center;max-width:420px}
 main>section:nth-of-type(1){grid-area:2/1}
@@ -40,14 +39,14 @@ main>section:nth-of-type(4){grid-column:1/-1}
 </style></head>
 <body>
 <div id="offlineBar" role="status" hidden>آپ آف لائن ہیں۔ بکنگ کے لیے انٹرنیٹ ضروری ہے۔</div>
-<header><img id="cover" src="cover.jpg" width="1280" height="720" alt="سڑک پر چلتی بس"><img src="logo.png" alt="⁦PAخTOON MOVERS⁩ logo"><p>روزانہ کراچی سے رات 8 بجے روانگی • انٹر سٹی بس بکنگ</p></header>
+<header><img id="cover" src="cover.jpg" width="1600" height="900" alt="⁦PAخTOON MOVERS⁩ — پشاور، راولپنڈی، لاہور، سکھر، کراچی"><p>روانگی کا وقت: <b>روزانہ صبح 8 بجے</b><br>مقام: <b>آفریدی چوک، اتحاد ٹاؤن</b></p></header>
 <main>
 <button class="primary" id="installBtn">ایپ انسٹال کریں</button>
 <section class="panel"><h2>بس ٹکٹ بکنگ</h2>
 <div class="row"><div><label for="from">کہاں سے؟</label><select id="from"></select></div><div><label for="to">کہاں تک؟</label><select id="to"></select></div></div>
 <label for="date">سفر کی تاریخ — اگلے 30 دن</label><input id="date" type="date">
 <div class="summary"><span>فی سیٹ کرایہ</span><strong class="fare" id="unitFare">—</strong></div>
-<p class="muted">کراچی سے روزانہ روانگی رات 8 بجے۔</p></section>
+<p class="muted">روزانہ روانگی صبح 8 بجے — آفریدی چوک، اتحاد ٹاؤن۔</p></section>
 <section class="panel"><h2>اپنی سیٹ منتخب کریں</h2>
 <div class="legend"><span><i class="dot" style="background:#168447"></i>دستیاب</span><span><i class="dot" style="background:#1769d2"></i>آپ کی منتخب کردہ</span><span><i class="dot" style="background:#d88900"></i>عارضی درخواست</span><span><i class="dot" style="background:#c62828"></i>منظور شدہ</span></div>
 <div class="muted" style="margin-top:10px">سامنے / ڈرائیور کی طرف</div><div class="seats" id="seatGrid"></div><p class="muted">40 سیٹیں، 2+2 ترتیب۔ درمیان میں راہداری ہے۔</p></section>
@@ -140,7 +139,7 @@ async function drawReceipt(x){
  font(28,1);text("بکنگ منظور شدہ",620,442,"center",280,"#126b36");
  font(27,1);text("Thank you for booking with us. Have a safe and pleasant journey!",620,524,"center",1040,"#c62828","ltr");
  g.fillStyle="#222";g.fillRect(100,560,1040,4);
- const rows=[["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)]];
+ const rows=[["بکنگ نمبر",x.id],["مسافر کا نام",x.passenger_name],["موبائل نمبر",x.phone],["سفر کی تاریخ",x.travel_date],["روانگی",x.from_name],["منزل",x.to_name],["روانگی کا وقت و مقام","روزانہ صبح 8 بجے — آفریدی چوک، اتحاد ٹاؤن"],["سیٹ نمبر",(x.seats||[]).join(", ")],["کل کرایہ",money(x.total)]];
  let y=595;g.strokeStyle="#bbb";g.lineWidth=2;
  for(const [k,v] of rows){
   font(30);const lines=[""];
