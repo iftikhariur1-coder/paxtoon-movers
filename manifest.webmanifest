@@ -1,15 +1,15 @@
 {
  "id": "./",
- "name": "PAخTOON MOVERS",
- "short_name": "PAخTOON",
- "description": "Online bus booking — daily departure at 8:00 AM from Afridi Chowk, Ittehad Town",
+ "name": "WARAICH EXPRESS",
+ "short_name": "WARAICH",
+ "description": "Online bus booking — daily departure at 8:00 AM from Banaras",
  "lang": "en",
  "dir": "ltr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#10246b",
- "theme_color": "#10246b",
+ "background_color": "#ffffff",
+ "theme_color": "#0b2a8a",
  "icons": [
   {
    "src": "icon-192.png",

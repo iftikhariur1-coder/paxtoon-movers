@@ -2,14 +2,14 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10246b"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2a8a"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<title>⁦PAخTOON MOVERS⁩ — Online Bus Booking</title>
+<title>WARAICH EXPRESS — Online Bus Booking</title>
 <style>
-:root{--red:#e3181d;--navy:#10246b;--yellow:#ffc20e;--ink:#10246b;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#e6f1fb}
+:root{--red:#e3181d;--navy:#0b2a8a;--ink:#0b2a8a;--green:#168447;--amber:#d88900;--blue:#1769d2;--bg:#e6f1fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#171717}
-header{background:linear-gradient(#10246b,#0b1a52);color:white;padding:0 0 12px;text-align:center;border-bottom:5px solid var(--yellow)}header img{max-width:100%;height:auto}header p{margin:10px 12px 0;color:#fff;font-size:15px;font-weight:700;line-height:1.9}header p b{color:var(--yellow)}
-main{max-width:850px;margin:18px auto;padding:0 12px}.panel{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #10246b1a;border-top:4px solid var(--yellow)}
+header{background:#fff;color:var(--navy);padding:10px 0 12px;text-align:center;border-bottom:5px solid var(--red)}header img{max-width:100%;height:auto}header p{margin:10px 12px 0;color:var(--navy);font-size:15px;font-weight:700;line-height:1.9}header p b{color:var(--red)}
+main{max-width:850px;margin:18px auto;padding:0 12px}.panel{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #0b2a8a1a;border-top:4px solid var(--red)}
 h2{font-size:19px;margin:0 0 12px;color:var(--navy)}label{display:block;font-weight:650;margin:10px 0 5px}select,input,button{font:inherit}
 select,input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;background:white}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#666;font-size:13px}.fare{font-size:24px;color:var(--red);font-weight:800}
@@ -21,12 +21,12 @@ button.whatsapp{background:#168447}button:disabled{opacity:.45;cursor:not-allowe
 .status{font-size:12px;font-weight:700}.pending{color:#b77900}.approved{color:#168447}.rejected,.cancelled{color:#b00020}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:0;padding:8px 10px;border-radius:8px;cursor:pointer}.approve{background:#dff4e6}.reject,.cancel{background:#ffe3e3}
 .note{background:#fff4c9;padding:10px;border-radius:10px;font-size:13px;line-height:1.7}
-footer{text-align:center;color:#10246b;font-size:12px;padding:20px}
+footer{text-align:center;color:#0b2a8a;font-size:12px;padding:20px}
 @media(max-width:480px){.row{grid-template-columns:1fr}.seats{gap:5px}.seat{padding:8px 2px}}
 #offlineBar{position:sticky;top:0;z-index:5;background:#b00020;color:#fff;text-align:center;padding:10px}[hidden]{display:none!important}
 #receiptModal{position:fixed;inset:0;z-index:20;background:#000c;overflow:auto;padding:12px}#receiptModal .box{max-width:600px;margin:auto;background:#fff;border-radius:14px;padding:12px}#receiptModal img{width:100%;display:block}
 @media print{@page{size:A4;margin:0}body:has(#receiptModal)>:not(#receiptModal){display:none!important}#receiptModal{position:static;padding:0;background:#fff;overflow:visible}#receiptModal .box{max-width:none;padding:0}#receiptModal button,#receiptModal p{display:none}}
-header #cover{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto}
+header #cover{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
 @media(min-width:900px){
 main{max-width:1200px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start;padding:0 20px}
 #installBtn{grid-column:1/-1;justify-self:center;max-width:420px}
@@ -39,17 +39,17 @@ main>section:nth-of-type(4){grid-column:1/-1}
 </style></head>
 <body>
 <div id="offlineBar" role="status" hidden>You are offline. An internet connection is required to book.</div>
-<header><img id="cover" src="cover.jpg" width="1600" height="900" alt="⁦PAخTOON MOVERS⁩ — Karachi, Sukkur, Lahore, Rawalpindi, Peshawar"><p>Departure: <b>Daily at 8:00 AM</b><br>Departure Point: <b>Afridi Chowk, Ittehad Town</b></p></header>
+<header><img id="cover" src="cover.jpg" width="1400" height="700" alt="WARAICH EXPRESS logo"><p>Departure: <b>Daily at 8:00 AM</b><br>Departure Point: <b>Banaras</b><br><small>Karachi → Hyderabad → Sukkur → Rahim Yar Khan → Multan → Lahore → Rawalpindi → Swabi → Topi</small></p></header>
 <main>
 <button class="primary" id="installBtn">Install App</button>
 <section class="panel"><h2>Book Your Ticket</h2>
 <div class="row"><div><label for="from">From</label><select id="from"></select></div><div><label for="to">To</label><select id="to"></select></div></div>
 <label for="date">Travel Date (next 30 days)</label><input id="date" type="date">
 <div class="summary"><span>Fare per seat</span><strong class="fare" id="unitFare">—</strong></div>
-<p class="muted">Daily departure at 8:00 AM from Afridi Chowk, Ittehad Town.</p></section>
+<p class="muted">Daily departure at 8:00 AM from Banaras.</p></section>
 <section class="panel"><h2>Select Your Seats</h2>
 <div class="legend"><span><i class="dot" style="background:#168447"></i>Available</span><span><i class="dot" style="background:#1769d2"></i>Your selection</span><span><i class="dot" style="background:#d88900"></i>Pending request</span><span><i class="dot" style="background:#c62828"></i>Booked</span></div>
-<div class="muted" style="margin-top:10px">Front / Driver side</div><div class="seats" id="seatGrid"></div><p class="muted">40 seats in a 2+2 layout with a central aisle.</p></section>
+<div class="muted" style="margin-top:10px">Front / Driver side</div><div class="seats" id="seatGrid"></div><p class="muted">45 seats: 10 rows in a 2+2 layout with a central aisle, plus a 5-seat back row (41–45). Middle door beside row 7 (left).</p></section>
 <section class="panel"><h2>Booking Summary</h2>
 <div class="summary"><span>Selected seats</span><strong id="selectedSeats">—</strong></div>
 <div class="summary"><span>Total fare</span><strong id="total">PKR 0</strong></div>
@@ -62,11 +62,11 @@ main>section:nth-of-type(4){grid-column:1/-1}
 <button class="primary" id="loginBtn">Admin Login</button></div>
 <div id="adminArea" hidden><div class="row"><strong>Booking Management</strong><button id="logoutBtn">Logout</button></div><button class="primary" id="refreshBtn">Refresh Bookings</button><div id="adminList"></div></div>
 <p class="muted">For authorized staff only.</p></section>
-</main><footer>⁦PAخTOON MOVERS⁩ • Online Bus Booking System</footer>
+</main><footer>WARAICH EXPRESS • Online Bus Booking System</footer>
 <script>
-const stops=["Karachi","Sukkur","Lahore","Rawalpindi","Peshawar"];
-const CITY={"کراچی":"Karachi","سکھر":"Sukkur","لاہور":"Lahore","راولپنڈی":"Rawalpindi","پشاور":"Peshawar"},city=n=>CITY[n]||n;
-const fares={"0-1":1500,"0-2":4000,"0-3":6000,"0-4":7000,"1-2":3000,"1-3":5000,"1-4":6000,"2-3":2000,"2-4":4000,"3-4":3000};
+const stops=["Karachi","Hyderabad","Sukkur","Rahim Yar Khan","Multan","Lahore","Rawalpindi","Swabi","Topi"];
+const CITY={"کراچی":"Karachi","سکھر":"Sukkur","لاہور":"Lahore","راولپنڈی":"Rawalpindi","پشاور":"Peshawar","حیدرآباد":"Hyderabad","رحیم یار خان":"Rahim Yar Khan","ملتان":"Multan","صوابی":"Swabi","ٹوپی":"Topi"},city=n=>CITY[n]||n;
+const legFares=[500,1000,700,600,900,1200,1000,600]; // Karachi→Hyderabad … Swabi→Topi (total 6,500)
 const $=id=>document.getElementById(id),from=$("from"),to=$("to"),date=$("date"),grid=$("seatGrid");
 stops.forEach((s,i)=>from.add(new Option(s,i)));
 function fillTo(){to.innerHTML="";for(let i=Number(from.value)+1;i<stops.length;i++)to.add(new Option(stops[i],i))}
@@ -75,7 +75,7 @@ const today=new Date();today.setHours(0,0,0,0);const max=new Date(today);max.set
 const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 date.min=iso(today);date.max=iso(max);date.value=iso(today);
 let selected=new Set(),busy=new Set();
-const fare=()=>fares[from.value+"-"+to.value]||0;
+const fare=()=>legFares.slice(Number(from.value),Number(to.value)).reduce((a,b)=>a+b,0);
 const money=n=>"PKR "+Number(n).toLocaleString("en-PK");
 async function loadSeats(){
  const u=`/api/bookings?date=${encodeURIComponent(date.value)}&from=${from.value}&to=${to.value}`;
@@ -83,8 +83,10 @@ async function loadSeats(){
 }
 function renderSeats(){
  $("unitFare").textContent=money(fare());grid.innerHTML="";
- for(let n=1;n<=40;n++){
-  if(n%4===3){const aisle=document.createElement("div");aisle.style.cssText="display:flex;align-items:center;justify-content:center;color:#888;font-size:10px";aisle.textContent="Aisle";grid.append(aisle)}
+ const tag=(t,css)=>{const d=document.createElement("div");d.style.cssText="display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:11px;font-weight:700;min-height:34px;margin-bottom:6px;"+css;d.textContent=t;grid.append(d);return d};
+ tag("DOOR","grid-column:1/3;background:#ffe08a;color:#6b4e00");tag("FRONT","color:#888;font-weight:600");tag("DRIVER","grid-column:4/6;background:#333;color:#fff");
+ for(let n=1;n<=45;n++){
+  if(n<=40&&n%4===3){const aisle=document.createElement("div");aisle.style.cssText="display:flex;align-items:center;justify-content:center;color:#888;font-size:10px";aisle.textContent="Aisle";grid.append(aisle)}
   const b=document.createElement("button");b.className="seat";b.innerHTML="▣<small>"+n+"</small>";
   if(busy.has(n)){b.classList.add("busy");b.disabled=true}
   else if(selected.has(n))b.classList.add("chosen");
@@ -104,7 +106,7 @@ $("send").onclick=async()=>{
  try{
   const r=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:date.value,from:Number(from.value),to:Number(to.value),seats,name,phone})});
   const d=await r.json();if(!r.ok)throw Error(d.error||"Booking could not be saved");
-  const msg=`⁦PAخTOON MOVERS⁩ Booking Request\nBooking ID: ${d.id}\nName: ${name}\nMobile: ${phone}\nDate: ${date.value}\nRoute: ${stops[from.value]} to ${stops[to.value]}\nSeats: ${seats.join(", ")}\nTotal fare: PKR ${Number(d.total).toLocaleString("en-PK")}\nDeparture: 8:00 AM, Afridi Chowk, Ittehad Town`;
+  const msg=`WARAICH EXPRESS Booking Request\nBooking ID: ${d.id}\nName: ${name}\nMobile: ${phone}\nDate: ${date.value}\nRoute: ${stops[from.value]} to ${stops[to.value]}\nSeats: ${seats.join(", ")}\nTotal fare: PKR ${Number(d.total).toLocaleString("en-PK")}\nDeparture: 8:00 AM, Banaras`;
   $("message").textContent="Your request has been saved. Opening WhatsApp...";
   window.open("https://wa.me/923462299408?text="+encodeURIComponent(msg),"_blank");
   selected.clear();await refresh();
@@ -132,15 +134,13 @@ async function drawReceipt(x){
  const text=(t,px,py,align="center",w=1040,color="#171717")=>{g.direction="ltr";g.textAlign=align;g.fillStyle=color;g.fillText(t,px,py,w)};
  const fit=(img,cx,top,w,h)=>{const k=Math.min(w/img.width,h/img.height);g.drawImage(img,cx-img.width*k/2,top+(h-img.height*k)/2,img.width*k,img.height*k)};
  g.fillStyle="#fff";g.fillRect(0,0,1240,1754);g.textBaseline="middle";
- g.fillStyle="#050505";g.beginPath();g.roundRect(370,85,500,200,18);g.fill();
- fit(logo,620,100,460,170);
- font(48,1);text("PAخTOON MOVERS",620,315);
+ fit(logo,620,85,520,260);
  font(26);text("Online Bus Booking — Travel Receipt",620,375,"center",1040,"#555");
  g.fillStyle="#e4f5e9";g.beginPath();g.roundRect(430,410,380,64,32);g.fill();
  font(28,1);text("BOOKING APPROVED",620,442,"center",350,"#126b36");
  font(27,1);text("Thank you for booking with us. Have a safe and pleasant journey!",620,524,"center",1040,"#c62828");
  g.fillStyle="#222";g.fillRect(100,560,1040,4);
- const rows=[["Booking ID",x.id],["Passenger Name",x.passenger_name],["Mobile Number",x.phone],["Travel Date",x.travel_date],["From",city(x.from_name)],["To",city(x.to_name)],["Departure","Daily at 8:00 AM — Afridi Chowk, Ittehad Town"],["Seat Number(s)",(x.seats||[]).join(", ")],["Total Fare",money(x.total)]];
+ const rows=[["Booking ID",x.id],["Passenger Name",x.passenger_name],["Mobile Number",x.phone],["Travel Date",x.travel_date],["From",city(x.from_name)],["To",city(x.to_name)],["Departure","Daily at 8:00 AM — Banaras"],["Seat Number(s)",(x.seats||[]).join(", ")],["Total Fare",money(x.total)]];
  let y=595;g.strokeStyle="#bbb";g.lineWidth=2;
  for(const [k,v] of rows){
   font(30);const lines=[""];
@@ -153,11 +153,11 @@ async function drawReceipt(x){
  }
  const f=Math.max(y+10,1370);
  font(25);text("Please carry this receipt while travelling.",100,f+90,"left",640,"#555");
- text("Website: paxtoon-movers.pages.dev",100,f+140,"left",640,"#555");
+ text("Website: "+location.host,100,f+140,"left",640,"#555");
  font(28,1);text("Contact: 03462299408",100,f+190,"left",640);
  fit(sign,950,f,360,170);g.fillStyle="#333";g.fillRect(770,f+180,360,2);
  font(25,1);text("Authorized Signature",950,f+212);
- font(23);text("This receipt was issued by the PAخTOON MOVERS booking system.",620,1672,"center",1040,"#555");
+ font(23);text("This receipt was issued by the WARAICH EXPRESS booking system.",620,1672,"center",1040,"#555");
  g.strokeStyle="#222";g.lineWidth=4;g.beginPath();g.roundRect(55,55,1130,1644,24);g.stroke();
  return c;
 }
@@ -193,7 +193,7 @@ async function makeReceipt(old){
 }
 function showReceipt(x,canvas,file){
  $("receiptModal")?.remove();
- const phone=waPhone(x.phone),msg=LTR("PAخTOON MOVERS")+": Your approved booking receipt is attached. Thank you for travelling with us.";
+ const phone=waPhone(x.phone),msg=LTR("WARAICH EXPRESS")+": Your approved booking receipt is attached. Thank you for travelling with us.";
  const m=document.createElement("div");m.id="receiptModal";
  m.innerHTML=`<div class="box"><img alt="Booking receipt"><p class="note">Passenger WhatsApp: <bdi dir="ltr"></bdi><br>Tap Share, choose WhatsApp, then select the passenger's chat (the number is copied for you).</p>
  <button class="primary whatsapp">Send PDF via WhatsApp (Share)</button><button class="primary">Download PDF &amp; open passenger chat</button><button class="primary">Download PDF</button><button class="primary">Print</button><button class="primary">Close</button></div>`;
