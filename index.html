@@ -39,7 +39,7 @@ main>section:nth-of-type(4){grid-column:1/-1}
 </style></head>
 <body>
 <div id="offlineBar" role="status" hidden>You are offline. An internet connection is required to book.</div>
-<header><img id="cover" src="cover.jpg" width="1400" height="700" alt="WARAICH EXPRESS logo"><p>Departure: <b>Daily at 8:00 AM</b><br>Departure Point: <b>Banaras</b><br><small>Karachi → Hyderabad → Sukkur → Rahim Yar Khan → Multan → Lahore → Rawalpindi → Swabi → Topi</small></p></header>
+<header><img id="cover" src="cover.jpg" width="1400" height="700" alt="WARAICH EXPRESS logo"><p>Departure: <b>Daily at 8:00 AM</b><br>Departure Point: <b>Banaras</b><br><small>Karachi → Sukkur → Lahore → Rawalpindi → Peshawar</small></p></header>
 <main>
 <button class="primary" id="installBtn">Install App</button>
 <section class="panel"><h2>Book Your Ticket</h2>
@@ -49,7 +49,7 @@ main>section:nth-of-type(4){grid-column:1/-1}
 <p class="muted">Daily departure at 8:00 AM from Banaras.</p></section>
 <section class="panel"><h2>Select Your Seats</h2>
 <div class="legend"><span><i class="dot" style="background:#168447"></i>Available</span><span><i class="dot" style="background:#1769d2"></i>Your selection</span><span><i class="dot" style="background:#d88900"></i>Pending request</span><span><i class="dot" style="background:#c62828"></i>Booked</span></div>
-<div class="muted" style="margin-top:10px">Front / Driver side</div><div class="seats" id="seatGrid"></div><p class="muted">45 seats: 10 rows in a 2+2 layout with a central aisle, plus a 5-seat back row (41–45). Middle door beside row 7 (left).</p></section>
+<div class="muted" style="margin-top:10px">Front / Driver side</div><div class="seats" id="seatGrid"></div><p class="muted">40 seats in a 2+2 layout with a central aisle.</p></section>
 <section class="panel"><h2>Booking Summary</h2>
 <div class="summary"><span>Selected seats</span><strong id="selectedSeats">—</strong></div>
 <div class="summary"><span>Total fare</span><strong id="total">PKR 0</strong></div>
@@ -64,9 +64,9 @@ main>section:nth-of-type(4){grid-column:1/-1}
 <p class="muted">For authorized staff only.</p></section>
 </main><footer>WARAICH EXPRESS • Online Bus Booking System</footer>
 <script>
-const stops=["Karachi","Hyderabad","Sukkur","Rahim Yar Khan","Multan","Lahore","Rawalpindi","Swabi","Topi"];
+const stops=["Karachi","Sukkur","Lahore","Rawalpindi","Peshawar"];
 const CITY={"کراچی":"Karachi","سکھر":"Sukkur","لاہور":"Lahore","راولپنڈی":"Rawalpindi","پشاور":"Peshawar","حیدرآباد":"Hyderabad","رحیم یار خان":"Rahim Yar Khan","ملتان":"Multan","صوابی":"Swabi","ٹوپی":"Topi"},city=n=>CITY[n]||n;
-const legFares=[500,1000,700,600,900,1200,1000,600]; // Karachi→Hyderabad … Swabi→Topi (total 6,500)
+const fares={"0-1":1500,"0-2":4000,"0-3":6000,"0-4":7000,"1-2":3000,"1-3":5000,"1-4":6000,"2-3":2000,"2-4":4000,"3-4":3000};
 const $=id=>document.getElementById(id),from=$("from"),to=$("to"),date=$("date"),grid=$("seatGrid");
 stops.forEach((s,i)=>from.add(new Option(s,i)));
 function fillTo(){to.innerHTML="";for(let i=Number(from.value)+1;i<stops.length;i++)to.add(new Option(stops[i],i))}
@@ -75,7 +75,7 @@ const today=new Date();today.setHours(0,0,0,0);const max=new Date(today);max.set
 const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 date.min=iso(today);date.max=iso(max);date.value=iso(today);
 let selected=new Set(),busy=new Set();
-const fare=()=>legFares.slice(Number(from.value),Number(to.value)).reduce((a,b)=>a+b,0);
+const fare=()=>fares[from.value+"-"+to.value]||0;
 const money=n=>"PKR "+Number(n).toLocaleString("en-PK");
 async function loadSeats(){
  const u=`/api/bookings?date=${encodeURIComponent(date.value)}&from=${from.value}&to=${to.value}`;
@@ -83,10 +83,8 @@ async function loadSeats(){
 }
 function renderSeats(){
  $("unitFare").textContent=money(fare());grid.innerHTML="";
- const tag=(t,css)=>{const d=document.createElement("div");d.style.cssText="display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:11px;font-weight:700;min-height:34px;margin-bottom:6px;"+css;d.textContent=t;grid.append(d);return d};
- tag("DOOR","grid-column:1/3;background:#ffe08a;color:#6b4e00");tag("FRONT","color:#888;font-weight:600");tag("DRIVER","grid-column:4/6;background:#333;color:#fff");
- for(let n=1;n<=45;n++){
-  if(n<=40&&n%4===3){const aisle=document.createElement("div");aisle.style.cssText="display:flex;align-items:center;justify-content:center;color:#888;font-size:10px";aisle.textContent="Aisle";grid.append(aisle)}
+ for(let n=1;n<=40;n++){
+  if(n%4===3){const aisle=document.createElement("div");aisle.style.cssText="display:flex;align-items:center;justify-content:center;color:#888;font-size:10px";aisle.textContent="Aisle";grid.append(aisle)}
   const b=document.createElement("button");b.className="seat";b.innerHTML="▣<small>"+n+"</small>";
   if(busy.has(n)){b.classList.add("busy");b.disabled=true}
   else if(selected.has(n))b.classList.add("chosen");
